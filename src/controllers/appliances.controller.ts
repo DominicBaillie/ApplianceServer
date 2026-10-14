@@ -1,0 +1,168 @@
+// imports
+import express, { Request, Response, Router } from "express";
+import Appliance from "../models/appliance.model.js";
+
+const router: Router = express.Router();
+
+/**
+ * @swagger
+ * /api/v1/appliances:
+ *   get:
+ *     tags:
+ *     - Appliance
+ *     summary: Retrieve all appliances
+ *     responses:
+ *       200:
+ *         description: A list of appliances
+ *       404:
+ *         description: No appliances found
+ */
+router.get('/', async (req: Request, res: Response) => {
+    const appliances = await Appliance.find();
+
+    if (appliances.length === 0) return res.status(404).json({ err: 'No exercises found' });
+
+    return res.status(200).json(appliances);
+});
+
+/**
+ * @swagger
+ * /api/v1/appliances/{id}:
+ *   get:
+ *     tags:
+ *     - Exercise
+ *     summary: Find appliance by id
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         schema:
+ *         type: string
+ *         required: true
+ *     responses:
+ *       200:
+ *         description: Returns selected appliance
+ *       404:
+ *         description: Not Found
+ */
+router.get('/:id', async (req: Request, res: Response) => {
+    const appliance = await Appliance.findById(req.params.id);
+
+    if (appliance == null) return res.status(404).json({ err: 'Appliance Not Found' });
+
+    return res.status(200).json(appliance);
+});
+
+/**
+ * @swagger
+ * /api/v1/appliances:
+ *   post:
+ *     tags:
+ *     - Appliance
+ *     summary: add new appliance from POST body
+ *     requestBody:
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 required: true
+ *               duration:
+ *                 type: integer
+ *                 required: true
+ *               intensity:
+ *                 type: string
+ *                 required: true
+ *     responses:
+ *       201:
+ *         description: Appliance created
+ *       400:
+ *         description: Bad request
+ */
+router.post('/', async (req: Request,  res: Response) => {
+    // validate request body
+    if (!req.body) {
+        return res.status(400).json({ err: 'Invalid Request Body' });
+    }
+    await Appliance.create(req.body);
+    return res.status(201).json(); 
+});
+
+/**
+ * @swagger
+ * /api/v1/appliance/{id}:
+ *   put:
+ *     tags:
+ *     - Appliance
+ *     summary: updated selected appliances from request body
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         schema:
+ *         type: string
+ *         required: true
+ *     requestBody:
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 required: true
+ *               duration:
+ *                 type: integer
+ *                 required: true
+ *               intensity:
+ *                 type: string
+ *                 required: true
+ *     responses:
+ *       204:
+ *         description: Appliance updated
+ *       400:
+ *         description: Bad request
+ *       404:
+ *         description: Not found
+ */
+router.put('/:id', async (req: Request,  res: Response) => {
+    const appliances = await Appliance.findById(req.params.id);
+
+    if (appliances == null) {
+        return res.status(404).json({ err: 'Appliance Not Found' });
+    }
+
+    appliances.set(req.body);
+    await appliances.save(req.body);
+    return res.status(204).json({ msg: 'Appliance Updated' });
+});
+
+/**
+ * @swagger
+ * /api/v1/appliances/{id}:
+ *   delete:
+ *     tags:
+ *     - Exercise
+ *     summary: Delete selected appliances
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         schema:
+ *         type: string
+ *         required: true
+ *     responses:
+ *       204:
+ *         description: Deletes selected appliances
+ *       404:
+ *         description: Not Found
+ */
+router.delete('/:id', async (req: Request, res: Response) => {
+    const appliances = await Appliance.findById(req.params.id);
+
+    if (appliances == null) return res.status(404).json({ err: 'Appliance Not Found' });
+
+    await appliances.deleteOne({ _id: req.params.id });
+    return res.status(204).json({ msg: 'Appliance Deleted' });
+});
+
+export default router;
