@@ -2,7 +2,7 @@ import mongoose, { Schema } from "mongoose";
 import {convertProcessSignalToExitCode} from "node:util";
 
 interface IAppliance {
-    ID: Number;
+    applianceID: Number;
     name: string;
     brand: string;
     date: Date;
