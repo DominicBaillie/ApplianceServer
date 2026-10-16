@@ -13,7 +13,7 @@ Setting up a database hosted through Mongo DB
 '''npm i mongoose''' - required to access DB
 
 ## Render.com
-Live at --------
+Live at https://applianceserver.onrender.com/
 
 ## DB
 User: fitUser

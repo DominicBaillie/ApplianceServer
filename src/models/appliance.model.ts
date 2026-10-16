@@ -5,6 +5,7 @@ interface IAppliance {
     applianceID: Number;
     name: string;
     brand: string;
+    desc: string;
     date: Date;
 }
 
@@ -23,6 +24,10 @@ const applianceSchema = new Schema({
     brand: {
         type: String,
         min: 3
+    },
+    desc: {
+        type: String,
+        min: 10
     },
     date: {
         type: Date,
