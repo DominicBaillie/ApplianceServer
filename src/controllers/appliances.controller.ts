@@ -48,9 +48,9 @@ router.get('/', async (req: Request, res: Response) => {
  *         description: Not Found
  */
 
-// ID specific get, uses Mongo ID
+// ID specific get, uses appliance ID
 router.get('/:id', async (req: Request, res: Response) => {
-    const appliance = await Appliance.findById(req.params.id);
+    const appliance = await Appliance.findById(req.params.applianceID);
 
     if (appliance == null) return res.status(404).json({ err: 'Appliance Not Found' });
 
@@ -151,7 +151,7 @@ router.post('/', async (req: Request,  res: Response) => {
 // Updater
 router.put('/:id', async (req: Request,  res: Response) => {
     // Find ID
-    const appliances = await Appliance.findById(req.params.id);
+    const appliances = await Appliance.findById(req.params.applianceID);
 
     if (appliances == null) {
         return res.status(404).json({ err: 'Appliance Not Found' });
@@ -196,11 +196,11 @@ router.put('/:id', async (req: Request,  res: Response) => {
 
 // Deleter
 router.delete('/:id', async (req: Request, res: Response) => {
-    const appliances = await Appliance.findById(req.params.id);
+    const appliances = await Appliance.findById(req.params.applianceID);
     if (appliances == null) return res.status(404).json({ err: 'Appliance Not Found' });
     //Not found = 404
 
-    await appliances.deleteOne({ _id: req.params.id });
+    await appliances.deleteOne({ _id: req.params.applianceID });
     return res.status(204).json({ msg: 'Appliance Deleted' });
     // If found, delete doc and 204
 });

@@ -42,9 +42,9 @@ router.get('/', async (req, res) => {
  *       404:
  *         description: Not Found
  */
-// ID specific get, uses Mongo ID
+// ID specific get, uses appliance ID
 router.get('/:id', async (req, res) => {
-    const appliance = await Appliance.findById(req.params.id);
+    const appliance = await Appliance.findById(req.params.applianceID);
     if (appliance == null)
         return res.status(404).json({ err: 'Appliance Not Found' });
     return res.status(200).json(appliance);
