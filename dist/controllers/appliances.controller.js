@@ -140,7 +140,7 @@ router.post('/', async (req, res) => {
 // Updater
 router.put('/:id', async (req, res) => {
     // Find ID
-    const appliances = await Appliance.findById(req.params.id);
+    const appliances = await Appliance.findById(req.params.applianceID);
     if (appliances == null) {
         return res.status(404).json({ err: 'Appliance Not Found' });
         // ID not found 404
@@ -182,11 +182,11 @@ router.put('/:id', async (req, res) => {
  */
 // Deleter
 router.delete('/:id', async (req, res) => {
-    const appliances = await Appliance.findById(req.params.id);
+    const appliances = await Appliance.findById(req.params.applianceID);
     if (appliances == null)
         return res.status(404).json({ err: 'Appliance Not Found' });
     //Not found = 404
-    await appliances.deleteOne({ _id: req.params.id });
+    await appliances.deleteOne({ _id: req.params.applianceID });
     return res.status(204).json({ msg: 'Appliance Deleted' });
     // If found, delete doc and 204
 });
