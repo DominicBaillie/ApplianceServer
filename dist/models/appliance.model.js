@@ -1,18 +1,18 @@
 import mongoose, { Schema } from "mongoose";
 // define model including validation
 const applianceSchema = new Schema({
+    applianceID: {
+        type: Number,
+        unique: true
+    },
     name: {
         type: String,
         trim: true,
         required: true
     },
-    duration: {
-        type: Number,
-        min: 1
-    },
-    intensity: {
+    brand: {
         type: String,
-        enum: ['Low', 'Medium', 'High']
+        min: 3
     },
     date: {
         type: Date,
@@ -20,5 +20,5 @@ const applianceSchema = new Schema({
     }
 });
 // create model, inheriting from mongoose and make public
-const Exercise = mongoose.model('Exercise', applianceSchema);
-export default Exercise;
+const Appliance = mongoose.model('Appliance', applianceSchema);
+export default Appliance;

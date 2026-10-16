@@ -1,36 +1,33 @@
-// express imports
+// imports
 import express from "express";
-// model import for CRUD
-import Exercise from "../models/appliance.model.js";
-// create router to map url requests to correct methods
+import Appliance from "../models/appliance.model.js";
 const router = express.Router();
 /**
  * @swagger
- * /api/v1/exercises:
+ * /api/v1/appliances:
  *   get:
  *     tags:
- *     - Exercise
- *     summary: Retrieve all exercises
+ *     - Appliance
+ *     summary: Retrieve all appliances
  *     responses:
  *       200:
- *         description: A list of exercises
+ *         description: A list of appliances
  *       404:
- *         description: No exercises found
+ *         description: No appliances found
  */
 router.get('/', async (req, res) => {
-    // use Model to retrieve all exercise documents from mongodb
-    const exercises = await Exercise.find();
-    if (exercises.length === 0)
+    const appliances = await Appliance.find();
+    if (appliances.length === 0)
         return res.status(404).json({ err: 'No exercises found' });
-    return res.status(200).json(exercises);
+    return res.status(200).json(appliances);
 });
 /**
  * @swagger
- * /api/v1/exercises/{id}:
+ * /api/v1/appliances/{id}:
  *   get:
  *     tags:
  *     - Exercise
- *     summary: Find exercise by id
+ *     summary: Find appliance by id
  *     parameters:
  *       - name: id
  *         in: path
@@ -39,23 +36,23 @@ router.get('/', async (req, res) => {
  *         required: true
  *     responses:
  *       200:
- *         description: Returns selected exercise
+ *         description: Returns selected appliance
  *       404:
  *         description: Not Found
  */
 router.get('/:id', async (req, res) => {
-    const exercise = await Exercise.findById(req.params.id);
-    if (exercise == null)
-        return res.status(404).json({ err: 'Exercise Not Found' });
-    return res.status(200).json(exercise);
+    const appliance = await Appliance.findById(req.params.id);
+    if (appliance == null)
+        return res.status(404).json({ err: 'Appliance Not Found' });
+    return res.status(200).json(appliance);
 });
 /**
  * @swagger
- * /api/v1/exercises:
+ * /api/v1/appliances:
  *   post:
  *     tags:
- *     - Exercise
- *     summary: add new exercise from POST body
+ *     - Appliance
+ *     summary: add new appliance from POST body
  *     requestBody:
  *       content:
  *         application/json:
@@ -73,7 +70,7 @@ router.get('/:id', async (req, res) => {
  *                 required: true
  *     responses:
  *       201:
- *         description: Exercise created
+ *         description: Appliance created
  *       400:
  *         description: Bad request
  */
@@ -82,18 +79,16 @@ router.post('/', async (req, res) => {
     if (!req.body) {
         return res.status(400).json({ err: 'Invalid Request Body' });
     }
-    // use model to add new Exercise to db
-    await Exercise.create(req.body);
-    // send response back
-    return res.status(201).json(); // 201: resource created
+    await Appliance.create(req.body);
+    return res.status(201).json();
 });
 /**
  * @swagger
- * /api/v1/exercises/{id}:
+ * /api/v1/appliance/{id}:
  *   put:
  *     tags:
- *     - Exercise
- *     summary: updated selected exercise from request body
+ *     - Appliance
+ *     summary: updated selected appliances from request body
  *     parameters:
  *       - name: id
  *         in: path
@@ -117,29 +112,28 @@ router.post('/', async (req, res) => {
  *                 required: true
  *     responses:
  *       204:
- *         description: Exercise updated
+ *         description: Appliance updated
  *       400:
  *         description: Bad request
  *       404:
  *         description: Not found
  */
 router.put('/:id', async (req, res) => {
-    // search array for id in url param
-    const exercise = await Exercise.findById(req.params.id);
-    if (exercise == null) {
-        return res.status(404).json({ err: 'Exercise Not Found' });
+    const appliances = await Appliance.findById(req.params.id);
+    if (appliances == null) {
+        return res.status(404).json({ err: 'Appliance Not Found' });
     }
-    exercise.set(req.body);
-    await exercise.save(req.body);
-    return res.status(204).json({ msg: 'Exercise Updated' });
+    appliances.set(req.body);
+    await appliances.save(req.body);
+    return res.status(204).json({ msg: 'Appliance Updated' });
 });
 /**
  * @swagger
- * /api/v1/exercises/{id}:
+ * /api/v1/appliances/{id}:
  *   delete:
  *     tags:
  *     - Exercise
- *     summary: Delete selected exercise
+ *     summary: Delete selected appliances
  *     parameters:
  *       - name: id
  *         in: path
@@ -148,16 +142,15 @@ router.put('/:id', async (req, res) => {
  *         required: true
  *     responses:
  *       204:
- *         description: Deletes selected exercise
+ *         description: Deletes selected appliances
  *       404:
  *         description: Not Found
  */
 router.delete('/:id', async (req, res) => {
-    const exercise = await Exercise.findById(req.params.id);
-    if (exercise == null)
-        return res.status(404).json({ err: 'Exercise Not Found' });
-    await exercise.deleteOne({ _id: req.params.id });
-    return res.status(204).json({ msg: 'Exercise Deleted' });
+    const appliances = await Appliance.findById(req.params.id);
+    if (appliances == null)
+        return res.status(404).json({ err: 'Appliance Not Found' });
+    await appliances.deleteOne({ _id: req.params.id });
+    return res.status(204).json({ msg: 'Appliance Deleted' });
 });
-// make router public so other files can access it
 export default router;

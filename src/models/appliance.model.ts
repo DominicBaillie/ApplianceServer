@@ -5,7 +5,6 @@ interface IAppliance {
     ID: Number;
     name: string;
     brand: string;
-    intensity: string;
     date: Date;
 }
 
@@ -13,6 +12,7 @@ interface IAppliance {
 const applianceSchema = new Schema({
     applianceID: {
         type: Number,
+        required: true,
         unique: true
     },
     name: {

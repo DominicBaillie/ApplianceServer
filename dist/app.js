@@ -3,6 +3,7 @@ import express from "express";
 import mongoose from "mongoose";
 import swaggerJSDoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
+import appliances from './controllers/appliances.controller.js';
 const app = express();
 app.use(express.json());
 const db = process.env.DB || '';

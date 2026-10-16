@@ -30,7 +30,7 @@ router.get('/', async (req: Request, res: Response) => {
  * /api/v1/appliances/{id}:
  *   get:
  *     tags:
- *     - Exercise
+ *     - Appliance
  *     summary: Find appliance by id
  *     parameters:
  *       - name: id
@@ -65,23 +65,26 @@ router.get('/:id', async (req: Request, res: Response) => {
  *           schema:
  *             type: object
  *             properties:
+ *               id:
+ *                  type: number
+ *                  required: true
+ *                  unique: true
  *               name:
  *                 type: string
  *                 required: true
- *               duration:
- *                 type: integer
- *                 required: true
- *               intensity:
+ *               brand:
  *                 type: string
- *                 required: true
+ *                 min: 3
+ *               date:
+ *                 type: date
+ *                 default: Date.now
  *     responses:
  *       201:
- *         description: Appliance created
+ *         description: Appliance added
  *       400:
  *         description: Bad request
  */
 router.post('/', async (req: Request,  res: Response) => {
-    // validate request body
     if (!req.body) {
         return res.status(400).json({ err: 'Invalid Request Body' });
     }
@@ -108,15 +111,19 @@ router.post('/', async (req: Request,  res: Response) => {
  *           schema:
  *             type: object
  *             properties:
+ *               id:
+ *                  type: number
+ *                  required: true
+ *                  unique: true
  *               name:
  *                 type: string
  *                 required: true
- *               duration:
- *                 type: integer
- *                 required: true
- *               intensity:
+ *               brand:
  *                 type: string
- *                 required: true
+ *                 min: 3
+ *               date:
+ *                 type: date
+ *                 default: Date.now
  *     responses:
  *       204:
  *         description: Appliance updated
@@ -142,14 +149,22 @@ router.put('/:id', async (req: Request,  res: Response) => {
  * /api/v1/appliances/{id}:
  *   delete:
  *     tags:
- *     - Exercise
+ *     - Appliance
  *     summary: Delete selected appliances
- *     parameters:
- *       - name: id
- *         in: path
- *         schema:
- *         type: string
- *         required: true
+ *     properties:
+ *               id:
+ *                  type: number
+ *                  required: true
+ *                  unique: true
+ *               name:
+ *                 type: string
+ *                 required: true
+ *               brand:
+ *                 type: string
+ *                 min: 3
+ *               date:
+ *                 type: date
+ *                 default: Date.now
  *     responses:
  *       204:
  *         description: Deletes selected appliances
