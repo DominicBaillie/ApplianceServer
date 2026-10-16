@@ -3,6 +3,7 @@ import mongoose, { Schema } from "mongoose";
 const applianceSchema = new Schema({
     applianceID: {
         type: Number,
+        required: true,
         unique: true
     },
     name: {
