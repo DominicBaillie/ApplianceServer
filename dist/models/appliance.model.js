@@ -15,6 +15,10 @@ const applianceSchema = new Schema({
         type: String,
         min: 3
     },
+    desc: {
+        type: String,
+        min: 10
+    },
     date: {
         type: Date,
         default: Date.now
