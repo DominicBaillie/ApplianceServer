@@ -85,11 +85,12 @@ router.get('/:id', async (req: Request, res: Response) => {
  *         description: Bad request
  */
 router.post('/', async (req: Request,  res: Response) => {
-    if (!req.body) {
+    try{
+        const appliance = await Appliance.create(req.body);
+        return res.status(201).json(appliance);
+    } catch(error){
         return res.status(400).json({ err: 'Invalid Request Body' });
     }
-    await Appliance.create(req.body);
-    return res.status(201).json(); 
 });
 
 /**

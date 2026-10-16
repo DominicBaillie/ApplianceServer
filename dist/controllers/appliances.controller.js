@@ -18,7 +18,7 @@ const router = express.Router();
 router.get('/', async (req, res) => {
     const appliances = await Appliance.find();
     if (appliances.length === 0)
-        return res.status(404).json({ err: 'No exercises found' });
+        return res.status(404).json({ err: 'No appliances found' });
     return res.status(200).json(appliances);
 });
 /**
@@ -59,7 +59,7 @@ router.get('/:id', async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               id:
+ *               applianceId:
  *                  type: number
  *                  required: true
  *                  unique: true
@@ -93,7 +93,7 @@ router.post('/', async (req, res) => {
  *     - Appliance
  *     summary: updated selected appliances from request body
  *     parameters:
- *       - name: id
+ *       - name: applianceID
  *         in: path
  *         schema:
  *         type: string
@@ -142,7 +142,7 @@ router.put('/:id', async (req, res) => {
  *     - Appliance
  *     summary: Delete selected appliances
  *     properties:
- *               id:
+ *               applianceID:
  *                  type: number
  *                  required: true
  *                  unique: true
