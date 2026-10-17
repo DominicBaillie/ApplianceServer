@@ -23,9 +23,9 @@ const router: Router = express.Router();
 router.get('/', async (req: Request, res: Response) => {
     const appliances = await Appliance.find();
 
-    if (appliances.length === 0) return res.status(404).json({ err: 'No appliances found' });
-
-    return res.status(200).json(appliances);
+    return (appliances.length)
+    ? res.status(200).json(appliances)
+    : res.status(404).json({ err: 'Appliances not found' });
 });
 
 /**
@@ -49,13 +49,15 @@ router.get('/', async (req: Request, res: Response) => {
  */
 
 // ID specific get, uses appliance ID
-router.get('/:id', async (req: Request, res: Response) => {
-    const appliance = await Appliance.findById(req.params.applianceID);
+// router.get('/:id', async (req: Request, res: Response) => {
+//     const appliance = await Appliance.findById(req.params.applianceID);
 
-    if (appliance == null) return res.status(404).json({ err: 'Appliance Not Found' });
+//     if (appliance == null) return res.status(404).json({ err: 'Appliance Not Found' });
 
-    return res.status(200).json(appliance);
-});
+//     return res.status(200).json(appliance);
+//         ?
+//         :
+// });
 
 /**
  * @swagger

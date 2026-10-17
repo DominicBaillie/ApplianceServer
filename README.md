@@ -1,6 +1,7 @@
 # Assignment 1: Backend Development
 
-Setting up a database hosted through Mongo DB
+The backend of a server that uploads, accesses, deletes, and updates appliance data.
+Using Mongoose to host a database that can easily be accessed and changed.
 
 ## NPM Commands
 
@@ -14,6 +15,9 @@ Setting up a database hosted through Mongo DB
 
 ## Render.com
 Live at https://applianceserver.onrender.com/
+
+## App Documents
+https://applianceserver.onrender.com/api-docs/#/
 
 ## DB
 User: fitUser

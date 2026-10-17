@@ -35,6 +35,6 @@ const applianceSchema = new Schema({
     }
 });
 
-// create model, inheriting from mongoose and make public
+// Create model
 const Appliance = mongoose.model<IAppliance>('Appliance', applianceSchema);
 export default Appliance;
