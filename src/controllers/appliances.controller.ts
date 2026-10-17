@@ -49,7 +49,7 @@ router.get('/', async (req: Request, res: Response) => {
  */
 
 // ID specific get, uses appliance ID
-router.get('/:id', async (req: Request, res: Response) => {
+router.get('/:applianceID', async (req: Request, res: Response) => {
     const appliance = await Appliance.findById(req.params.applianceID);
 
     return (appliance) 
@@ -146,7 +146,7 @@ router.post('/', async (req: Request, res: Response) => {
  */
 
 // Updater
-router.put('/:id', async (req: Request,  res: Response) => {
+router.put('/:applianceID', async (req: Request,  res: Response) => {
     // Find ID
     const appliances = await Appliance.findById(req.params.applianceID);
 
@@ -187,10 +187,10 @@ router.put('/:id', async (req: Request,  res: Response) => {
  */
 
 // Deleter
-router.delete('/:id', async (req: Request, res: Response) => {
+router.delete('/:applianceID', async (req: Request, res: Response) => {
     const appliances = await Appliance.findById(req.params.applianceID);
     return (appliances)
-        ? (await appliances.deleteOne({ _id: req.params.applianceID }), res.status(204).json({ msg: 'Appliance Deleted' }))
+        ? (await appliances.deleteOne({ applianceID: req.params.applianceID }), res.status(204).json({ msg: 'Appliance Deleted' }))
         : res.status(404).json({ err: 'Appliance Not Found' });
 });
 
