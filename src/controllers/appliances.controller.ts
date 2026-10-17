@@ -50,7 +50,7 @@ router.get('/', async (req: Request, res: Response) => {
 
 // ID specific get, uses appliance ID
 router.get('/:applianceID', async (req: Request, res: Response) => {
-    const appliance = await Appliance.findById(req.params.applianceID);
+    const appliance = await Appliance.findOne({applianceID: Number(req.params.applianceID)});
 
     return (appliance) 
         ? res.status(200).json(appliance)
