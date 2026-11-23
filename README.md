@@ -11,7 +11,9 @@ Using Mongoose to host a database that can easily be accessed and changed.
 
 ```npm i body-parser``` - required to read http request body for POST and PUT methods (create and update)
 
-'''npm i mongoose''' - required to access DB
+```npm i mongoose``` - required to access DB
+
+```npm i cors``` - Cors to allow server read / edit
 
 ## Render.com
 Live at https://applianceserver.onrender.com/
