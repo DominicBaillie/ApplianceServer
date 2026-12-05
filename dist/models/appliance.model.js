@@ -24,6 +24,6 @@ const applianceSchema = new Schema({
         default: Date.now
     }
 });
-// create model, inheriting from mongoose and make public
+// Create model
 const Appliance = mongoose.model('Appliance', applianceSchema);
 export default Appliance;

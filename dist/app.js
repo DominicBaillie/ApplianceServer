@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import swaggerJSDoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
 import appliances from './controllers/appliances.controller.js';
+import cors from "cors";
 // New express application
 const app = express();
 app.use(express.json());
@@ -26,6 +27,12 @@ const swaggerSpec = {
 // Make the documents
 const openApiSpecs = swaggerJSDoc(swaggerSpec);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpecs));
+// Cors config
+app.use(cors({
+    origin: process.env.CLIENT_DOMAIN,
+    methods: 'GET,POST,PUT,DELETE,HEAD,OPTIONS',
+    allowedHeaders: 'Content-Type'
+}));
 app.use('/api/v1/appliances', appliances);
 // Start server
 const port = process.env.PORT || 4000;

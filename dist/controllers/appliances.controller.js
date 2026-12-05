@@ -19,9 +19,9 @@ const router = express.Router();
 // Get all documents from Mongo
 router.get('/', async (req, res) => {
     const appliances = await Appliance.find();
-    if (appliances.length === 0)
-        return res.status(404).json({ err: 'No appliances found' });
-    return res.status(200).json(appliances);
+    return (appliances.length)
+        ? res.status(200).json(appliances)
+        : res.status(404).json({ err: 'Appliances not found' });
 });
 /**
  * @swagger
@@ -43,11 +43,11 @@ router.get('/', async (req, res) => {
  *         description: Not Found
  */
 // ID specific get, uses appliance ID
-router.get('/:id', async (req, res) => {
-    const appliance = await Appliance.findById(req.params.applianceID);
-    if (appliance == null)
-        return res.status(404).json({ err: 'Appliance Not Found' });
-    return res.status(200).json(appliance);
+router.get('/:applianceID', async (req, res) => {
+    const appliance = await Appliance.findOne({ applianceID: Number(req.params.applianceID) });
+    return (appliance)
+        ? res.status(200).json(appliance)
+        : res.status(404).json({ err: 'Appliance Not Found' });
 });
 /**
  * @swagger
@@ -86,13 +86,10 @@ router.get('/:id', async (req, res) => {
  */
 // Add new doc
 router.post('/', async (req, res) => {
-    if (!req.body) {
-        // Verify body
-        return res.status(400).json({ err: 'Invalid Request Body' });
-    }
-    // Add appliance and send 201
-    await Appliance.create(req.body);
-    return res.status(201).json();
+    return req.body
+        ? Appliance.create(req.body)
+            .then(appliance => res.status(201).json(appliance))
+        : res.status(400).json({ err: 'Invalid Request Body' });
 });
 /**
  * @swagger
@@ -138,17 +135,12 @@ router.post('/', async (req, res) => {
  *         description: Not found
  */
 // Updater
-router.put('/:id', async (req, res) => {
+router.put('/:applianceID', async (req, res) => {
     // Find ID
-    const appliances = await Appliance.findById(req.params.applianceID);
-    if (appliances == null) {
-        return res.status(404).json({ err: 'Appliance Not Found' });
-        // ID not found 404
-    }
-    // Update found doc
-    appliances.set(req.body);
-    await appliances.save(req.body);
-    return res.status(204).json({ msg: 'Appliance Updated' });
+    const appliance = await Appliance.findOne({ applianceID: Number(req.params.applianceID) });
+    return appliance
+        ? (appliance.set(req.body), await appliance.save(), res.status(204).json({ msg: 'Appliance Updated' }))
+        : res.status(404).json({ err: 'Appliance Not Found' });
 });
 /**
  * @swagger
@@ -181,13 +173,10 @@ router.put('/:id', async (req, res) => {
  *         description: Not Found
  */
 // Deleter
-router.delete('/:id', async (req, res) => {
-    const appliances = await Appliance.findById(req.params.applianceID);
-    if (appliances == null)
-        return res.status(404).json({ err: 'Appliance Not Found' });
-    //Not found = 404
-    await appliances.deleteOne({ _id: req.params.applianceID });
-    return res.status(204).json({ msg: 'Appliance Deleted' });
-    // If found, delete doc and 204
+router.delete('/:applianceID', async (req, res) => {
+    const appliance = await Appliance.findOne({ applianceID: Number(req.params.applianceID) });
+    return (appliance)
+        ? (await appliance.deleteOne({ applianceID: req.params.applianceID }), res.status(204).json({ msg: 'Appliance Deleted' }))
+        : res.status(404).json({ err: 'Appliance Not Found' });
 });
 export default router;
