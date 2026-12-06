@@ -179,4 +179,10 @@ router.delete('/:applianceID', async (req, res) => {
         ? (await appliance.deleteOne({ applianceID: req.params.applianceID }), res.status(204).json({ msg: 'Appliance Deleted' }))
         : res.status(404).json({ err: 'Appliance Not Found' });
 });
+router.post('/:id/details', async (req, res) => {
+    const appliance = await Appliance.findOne({ applianceID: Number(req.params.id) });
+    return (appliance)
+        ? (appliance.details = req.body.details, await appliance.save(), res.status(201).json(appliance))
+        : res.status(404).json({ err: 'Appliance Not Found' });
+});
 export default router;

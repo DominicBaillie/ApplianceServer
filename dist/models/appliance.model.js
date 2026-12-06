@@ -1,4 +1,26 @@
 import mongoose, { Schema } from "mongoose";
+const detailSchema = new Schema({
+    weight: {
+        type: Number,
+        min: 1
+    },
+    height: {
+        type: Number,
+        min: 1
+    },
+    width: {
+        type: Number,
+        min: 1
+    },
+    cost: {
+        type: Number,
+        min: 1
+    },
+    condition: {
+        type: String,
+        enum: ['new', 'used', 'refurbished']
+    }
+});
 // define model including validation
 const applianceSchema = new Schema({
     applianceID: {
@@ -22,7 +44,8 @@ const applianceSchema = new Schema({
     date: {
         type: Date,
         default: Date.now
-    }
+    },
+    details: [detailSchema]
 });
 // Create model
 const Appliance = mongoose.model('Appliance', applianceSchema);

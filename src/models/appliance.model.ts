@@ -62,7 +62,8 @@ const applianceSchema = new Schema({
     date: {
         type: Date,
         default: Date.now
-    }
+    },
+    details: [detailSchema]
 });
 
 // Create model
